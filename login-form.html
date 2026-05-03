@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "DM Sans", system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      color: #e8eef5;
+      overflow: hidden;
+    }
+
+    .scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(180deg, #3d4f68 0%, #2a3545 45%, #1e2835 100%);
+    }
+
+    .scene svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .card {
+      position: relative;
+      padding: 3.25rem 2rem 2rem;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .card-tab {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0.55rem 2.75rem 0.65rem;
+      background: #d8dde4;
+      border-radius: 0 0 18px 18px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #2c3544;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .field {
+      margin-bottom: 1.35rem;
+    }
+
+    .field-password-wrap {
+      position: relative;
+      margin-top: 0.35rem;
+    }
+
+    .field-password-wrap .floating-label {
+      position: absolute;
+      left: 1.25rem;
+      top: 0;
+      transform: translateY(-50%);
+      z-index: 2;
+      padding: 0.2rem 0.65rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #4a5568;
+      background: #c8ced6;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .input-shell {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.15rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-shell:focus-within {
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
+    }
+
+    .input-shell input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: #f0f4f8;
+      font: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .input-shell input::placeholder {
+      color: rgba(240, 244, 248, 0.75);
+    }
+
+    .input-shell .icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      opacity: 0.9;
+    }
+
+    .row-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.88rem;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember input {
+      width: 15px;
+      height: 15px;
+      accent-color: #d8dde4;
+      cursor: pointer;
+    }
+
+    .link {
+      color: inherit;
+      text-decoration: none;
+      opacity: 0.95;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 0.95rem 1.5rem;
+      border: none;
+      border-radius: 999px;
+      background: #d8dde4;
+      color: #252b36;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+    }
+
+    .btn-login:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-login:active {
+      transform: scale(0.98);
+    }
+
+    .footer {
+      margin-top: 1.75rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .footer a {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#5a6d85"/>
+          <stop offset="55%" style="stop-color:#3d4f68"/>
+          <stop offset="100%" style="stop-color:#283545"/>
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="800" fill="url(#sky)"/>
+      <!-- distant mountains -->
+      <path fill="#2a3545" opacity="0.85" d="M0 520 L180 380 L320 460 L480 340 L620 420 L780 300 L920 400 L1080 320 L1200 450 L1200 800 L0 800 Z"/>
+      <path fill="#242f3d" opacity="0.9" d="M0 560 L220 440 L400 520 L580 400 L760 500 L950 420 L1200 520 L1200 800 L0 800 Z"/>
+      <!-- hills -->
+      <path fill="#1e2835" d="M0 620 Q300 540 600 580 T1200 560 L1200 800 L0 800 Z"/>
+      <!-- trees back -->
+      <g fill="#1a222e" opacity="0.9">
+        <ellipse cx="200" cy="520" rx="45" ry="120"/>
+        <ellipse cx="980" cy="510" rx="40" ry="100"/>
+        <ellipse cx="1050" cy="525" rx="35" ry="85"/>
+      </g>
+      <!-- central tree -->
+      <g transform="translate(600, 800)">
+        <rect x="-12" y="-200" width="24" height="200" fill="#252f3d" rx="4"/>
+        <ellipse cx="0" cy="-220" rx="95" ry="140" fill="#1f2835"/>
+        <ellipse cx="-40" cy="-200" rx="55" ry="90" fill="#1a222e"/>
+        <ellipse cx="45" cy="-210" rx="50" ry="85" fill="#222b38"/>
+      </g>
+      <!-- side trees -->
+      <g fill="#1a222e">
+        <ellipse cx="120" cy="680" rx="70" ry="160"/>
+        <rect x="108" y="720" width="24" height="90" fill="#252f3d" rx="3"/>
+        <ellipse cx="1080" cy="670" rx="65" ry="150"/>
+        <rect x="1068" y="710" width="22" height="95" fill="#252f3d" rx="3"/>
+      </g>
+      <!-- gazelles -->
+      <g fill="#151c26" opacity="0.92">
+        <path d="M380 720 Q395 700 410 715 L425 705 L430 720 L415 728 Q400 735 385 728 Z"/>
+        <path d="M400 715 L405 695 L412 698 L408 715 Z"/>
+        <path d="M385 728 L378 738 L382 740 L390 730 Z"/>
+        <path d="M415 728 L422 738 L418 740 L410 730 Z"/>
+      </g>
+      <g fill="#151c26" opacity="0.88" transform="translate(80, 15)">
+        <path d="M520 725 Q535 708 548 720 L560 712 L565 725 L552 732 Q538 738 525 732 Z"/>
+        <path d="M538 720 L542 702 L548 705 L545 720 Z"/>
+      </g>
+      <!-- ground -->
+      <rect y="740" width="1200" height="60" fill="#161d28"/>
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <form class="card" action="#" method="post" autocomplete="on">
+      <div class="card-tab">Login</div>
+
+      <div class="field">
+        <label class="visually-hidden" for="username">Username</label>
+        <div class="input-shell">
+          <input id="username" name="username" type="text" placeholder="Username" />
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="field field-password-wrap">
+        <span class="floating-label" id="pwd-label">Password</span>
+        <div class="input-shell" aria-labelledby="pwd-label">
+          <input id="password" name="password" type="password" autocomplete="current-password" />
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="row-options">
+        <label class="remember">
+          <input type="checkbox" name="remember" />
+          Remember me
+        </label>
+        <a class="link" href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn-login">Login</button>
+
+      <p class="footer">Don't have an account? <a href="#">Register</a></p>
+    </form>
+  </div>
+</body>
+</html>
